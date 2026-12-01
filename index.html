@@ -172,6 +172,13 @@ section.pg.on{transition:opacity 1.8s .6s,transform 1.8s .6s,visibility 0s}
 @keyframes appear{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
 .cl,.cr{transition:transform 5s cubic-bezier(.45,0,.25,1)!important}
 .date{transition:opacity 3s 2.5s!important}
+.md{line-height:1;padding-top:20px}
+section.pg:not(.on):not(.out){transition:none!important}
+section.pg.out{opacity:1;visibility:visible;transform:none;transition:none!important}
+.pg.out>*{animation:disappear 1.4s ease-in forwards!important}
+.pg.out>*:nth-child(2){animation-delay:.2s!important}.pg.out>*:nth-child(3){animation-delay:.4s!important}.pg.out>*:nth-child(4){animation-delay:.6s!important}.pg.out>*:nth-child(5){animation-delay:.8s!important}.pg.out>*:nth-child(6){animation-delay:1s!important}
+.pg.out .bar img{animation:none!important;object-position:0% 50%}
+@keyframes disappear{from{opacity:1;transform:none;filter:none}to{opacity:0;transform:translateY(-20px) scale(.96);filter:blur(6px)}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="r" viewBox="-50 -50 100 100"><circle r="46" fill="#a3294c"/><circle r="38" fill="#c8466b"/><ellipse cx="-14" cy="-10" rx="22" ry="16" fill="#dc6a8a" transform="rotate(-30)"/><ellipse cx="16" cy="12" rx="22" ry="15" fill="#b8385e" transform="rotate(35)"/><path d="M0-28C22-28 30-6 20 10 10 24-14 24-20 8-26-8-14-20 0-18 12-16 16-4 8 2 2 6-6 4-6-2" fill="none" stroke="#7d1c3b" stroke-width="3.5"/><circle r="6" fill="#7d1c3b"/></symbol>
@@ -287,4 +294,13 @@ go=function(n){_go(n);sched()};
 new MutationObserver(sched).observe(shEl,{childList:true,characterData:true,subtree:true});
 new MutationObserver(sched).observe(cu,{attributes:true});
 document.getElementById('bt').addEventListener('click',function(){setTimeout(sched,50)});
+var busy=0,tmr,_g3=go,GC='wedding';
+function ev(p,t){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t,event:true})}catch(e){}}
+function act(n){_g3(n);ev('page-'+(cur+1),'Page '+(cur+1))}
+go=function(n){n=Math.max(0,Math.min(P.length-1,n));if(busy)return;var old=null;P.forEach(function(p){if(p.classList.contains('on'))old=p});
+if(!old||old===P[n]){act(n);return}
+busy=1;clearTimeout(T);old.classList.remove('on');old.classList.add('out');
+tmr=setTimeout(function(){old.classList.remove('out');busy=0;act(n)},2500)};
+if(GC!=='YOURCODE'){var gs=document.createElement('script');gs.async=true;gs.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');gs.src='https://gc.zgo.at/count.js';document.head.appendChild(gs)}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;ev(a.id=='wa'?'click-whatsapp':/maps/.test(a.href)?'click-directions':'click-calendar','Click')});
 </script></body></html>
